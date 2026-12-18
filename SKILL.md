@@ -1,0 +1,40 @@
+---
+name: code-review
+description: Review các thay đổi về code trong PR hoặc trong các file chưa được commit
+---
+
+# Code review
+
+Dựa trên các thay đổi về code, đưa ra các đánh giá về các thay đổi đó.
+
+- Nếu đang ở 1 pull request chưa được merge, thì các thay đổi được tính là trong branch của pull request đó.
+- Nếu đang có các file PHP/JavaScript/CSS/SCSS/HTML chưa được commit, thì các thay đổi được tính là trong các file đó.
+
+## Nguyên tắc
+- Luôn viết bằng tiếng Việt
+- Nếu không nói rõ thì mặc định output vào file `review.md`. Nếu đã có sẵn file này thì cập nhật nội dung của nó. Không commit file này.
+- Chỉ liệt kê các lỗi cần sửa hoặc các vấn đề cần lưu ý. Không liệt kê các vấn đề đã làm ổn hoặc đã sửa xong. Nếu phần nào không có lỗi hoặc hoặc không cần chú ý thì bỏ qua cả phần đó.
+- Chỉ đánh giá phần code được thay đổi, không đánh giá phần code đã có trước đó.
+
+## Nội dung
+
+### Logic
+- Xác định mục đích của các thay đổi và của các file/class/hàm/đoạn code, kiểm tra tính đúng đắn và logic của chúng.
+- Logic có phức tạp hơn mức cần thiết không? Có thể đơn giản hóa không?
+
+### Bảo mật
+- Kiểm tra có các lỗi bảo mật thông dụng (SQL Injection, XSS, input validation, ...) hay không?
+
+### Tính tương thích
+- Kiểm tra code có chạy tốt trên PHP từ 7.4 đến 8.5 không? Lưu ý: một số hàm của PHP 8 đã được WordPress include trong core https://github.com/WordPress/WordPress/blob/master/wp-includes/compat.php.
+- Kiểm tra code có chạy tốt trên WordPress từ 6.6 đến 7.1 không?
+
+### Chuẩn viết code
+- Kiểm tra code có tuân thủ các quy tắc viết code của WordPress không? Nếu trong repo có file `phpcs.xml` thì sử dụng file đó để kiểm tra. Hoặc nếu trong `composer.json` có script `phpcs` thì sử dụng `composer run phpcs` để kiểm tra.
+- Kiểm tra lỗi cú pháp.
+- Kiểm tra các hàm có type hint và return type không? Yêu cầu cần có ở tất cả những chỗ có thể, và đảm bảo tương thích với PHP 7.4.
+- Kiểm tra có code không được sử dụng, không cần thiết, hoặc cần được loại bỏ không?
+
+### Tối ưu
+- Code có thể tối ưu để gọn gàng hơn, dễ hiểu hơn và dễ bảo trì hơn không?
+- Có tính năng hoặc hàm nào của JavaScript, PHP hay WordPress có thể sử dụng để không phải viết code từ đầu không?
